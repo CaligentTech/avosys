@@ -107,14 +107,14 @@
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         if (track && slides.length) {
-            const markers = slides.map((slide, index) => {
+            const markers = markersNav ? slides.map((slide, index) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.setAttribute('aria-label', slide.dataset.markerName || `Go to slide ${index + 1}`);
                 btn.addEventListener('click', () => scrollToSlide(index));
                 markersNav.appendChild(btn);
                 return btn;
-            });
+            }) : [];
 
             let activeIndex = 0;
             let settledIndex = 0;
@@ -148,6 +148,7 @@
             };
 
             const updateButtons = (index) => {
+                if (!prevBtn || !nextBtn) return;
                 const wasPrevFocused = document.activeElement === prevBtn;
                 const wasNextFocused = document.activeElement === nextBtn;
                 prevBtn.disabled = index <= 0;
@@ -180,15 +181,19 @@
                 settledIndex = current;
             };
 
-            prevBtn.addEventListener('click', () => {
-                const base = pendingTarget !== null ? pendingTarget : getNearestIndex();
-                scrollToSlide(base - 1);
-            });
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    const base = pendingTarget !== null ? pendingTarget : getNearestIndex();
+                    scrollToSlide(base - 1);
+                });
+            }
 
-            nextBtn.addEventListener('click', () => {
-                const base = pendingTarget !== null ? pendingTarget : getNearestIndex();
-                scrollToSlide(base + 1);
-            });
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    const base = pendingTarget !== null ? pendingTarget : getNearestIndex();
+                    scrollToSlide(base + 1);
+                });
+            }
 
             track.addEventListener('scroll', () => {
                 userInteracted = true;

@@ -31,13 +31,13 @@ body {
     overflow-x: hidden
 }
 
-/* Page background: black fading into the logo blue, fixed like the reference */
+/* Page background: light sky blue at top fading into dark, so the navy Avosys logo stands out */
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(180deg, #000 0%, #01050a 30%, #06243d 68%, #0f4d78 100%)
+    background: linear-gradient(180deg, #8fd0f2 0%, #3c8fc0 24%, #0d385a 56%, #030d18 80%, #000 100%)
 }
 
 img {
@@ -122,7 +122,7 @@ a {
 .logo img {
     height: 58px;
     width: auto;
-    filter: drop-shadow(0 0 14px rgba(0, 150, 219, .45))
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, .45))
 }
 
 .site-header.hide {
@@ -360,7 +360,7 @@ h1 {
 
 /* Sections */
 .section {
-    padding: clamp(72px, 9vw, 120px) var(--pad)
+    padding: clamp(40px, 5vw, 64px) var(--pad)
 }
 
 .wrap {
@@ -405,12 +405,12 @@ h3 {
 }
 
 .head {
-    margin-bottom: 48px
+    margin-bottom: clamp(24px, 3vw, 34px)
 }
 
 .center {
     text-align: center;
-    margin-top: 48px
+    margin-top: clamp(24px, 3vw, 32px)
 }
 
 .card {
@@ -534,8 +534,8 @@ h3 {
 /* Footer */
 .site-footer {
     border-top: 1px solid var(--line);
-    padding: 64px var(--pad) 28px;
-    background: rgba(0, 0, 0, .25)
+    padding: 48px var(--pad) 24px;
+    background: linear-gradient(180deg, #8fd0f2 0%, #3c8fc0 24%, #0d385a 56%, #030d18 80%, #000 100%)
 }
 
 .foot-grid {
@@ -1127,13 +1127,13 @@ h3 {
     min-height: 560px;
     display: flex;
     align-items: flex-end;
-    padding: 120px var(--pad) clamp(40px, 8vh, 90px)
+    padding: 120px var(--pad) clamp(32px, 5vh, 56px)
 }
 
 .hero-bg {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, #02060c 0%, #06243d 100%);
+    background: linear-gradient(180deg, #4da3d4 0%, #0d385a 55%, #02060c 100%);
     -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
     mask-image: linear-gradient(180deg, #000 62%, transparent 100%)
 }
@@ -1194,7 +1194,7 @@ h3 {
 }
 
 .statement {
-    padding-top: clamp(48px, 7vw, 96px)
+    padding-top: clamp(36px, 4.5vw, 56px)
 }
 
 .scroll-text {
@@ -1303,7 +1303,7 @@ h3 {
 
 .values-carousel {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     align-items: center
 }
@@ -1551,10 +1551,10 @@ h3 {
 
 .svc-hero {
     position: relative;
-    min-height: clamp(640px, 90vh, 840px);
+    min-height: clamp(560px, 78vh, 720px);
     display: flex;
     align-items: center;
-    padding: clamp(195px, 24vh, 250px) var(--pad) clamp(130px, 16vh, 190px);
+    padding: clamp(175px, 21vh, 220px) var(--pad) clamp(64px, 8vh, 96px);
     overflow: hidden
 }
 
@@ -1777,7 +1777,7 @@ h3 {
 
 /* Sticky rail + stacked service chapters */
 .svc-showcase {
-    padding-top: clamp(64px, 8vw, 110px)
+    padding-top: clamp(32px, 4vw, 52px)
 }
 
 .svc-layout {
@@ -2038,7 +2038,8 @@ h3 {
     letter-spacing: .16em;
     color: var(--blue-soft);
     font-weight: 600;
-    margin-bottom: 14px
+    margin: 0 auto 14px;
+    max-width: none
 }
 
 .svc-cta__box h2 {
@@ -2053,7 +2054,8 @@ h3 {
     font-size: 1.12rem;
     font-weight: 600;
     color: #fff;
-    margin-bottom: 24px
+    margin: 0 auto 24px;
+    max-width: none
 }
 
 @media (max-width:960px) {
@@ -2063,5 +2065,232 @@ h3 {
 
     .svc-rail {
         display: none
+    }
+}
+
+/* ===== Careers page ===== */
+.career-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 86vh;
+    min-height: 86svh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 120px var(--pad) 70px
+}
+
+.c-rings {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(110vw, 1000px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    pointer-events: none
+}
+
+.c-rings i {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .1)
+}
+
+.c-rings i:nth-child(2) {
+    inset: 16%
+}
+
+.c-rings i:nth-child(3) {
+    inset: -20%
+}
+
+.career-hero__copy {
+    position: relative;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px
+}
+
+.career-hero .eyebrow {
+    color: #d6f0ff
+}
+
+.career-hero h1 {
+    font-size: clamp(2.2rem, 5vw, 4.6rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.03em
+}
+
+.career-hero h1 span {
+    color: #cdeeff
+}
+
+.career-hero p:not(.eyebrow) {
+    color: rgba(255, 255, 255, .9);
+    max-width: 60ch;
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem)
+}
+
+.roles-head {
+    text-align: center;
+    margin-bottom: clamp(28px, 4vw, 48px)
+}
+
+.pill {
+    display: inline-block;
+    padding: 10px 22px;
+    margin-bottom: 18px;
+    border-radius: 999px;
+    background: rgba(3, 13, 24, .6);
+    border: 1px solid rgba(79, 182, 234, .45);
+    color: var(--blue-soft);
+    font-weight: 600;
+    font-size: .9rem;
+    letter-spacing: .14em
+}
+
+.roles-head h2 {
+    margin: 0
+}
+
+.roles-head h2 span {
+    color: var(--blue-soft)
+}
+
+.jobs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(20px, 3vw, 40px)
+}
+
+.job {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: clamp(24px, 3vw, 44px);
+    border-radius: 32px;
+    background: rgba(4, 18, 32, .68);
+    transition: border-color .25s, transform .25s
+}
+
+.job:hover {
+    border-color: var(--blue);
+    transform: translateY(-4px)
+}
+
+.job-top {
+    display: flex;
+    align-items: center;
+    gap: 20px
+}
+
+.job-icon {
+    flex: none;
+    width: 76px;
+    height: 76px;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 150, 219, .14);
+    border: 1px solid rgba(0, 150, 219, .45);
+    color: var(--blue-soft)
+}
+
+.job-icon svg {
+    width: 34px;
+    height: 34px
+}
+
+.job h3 {
+    font-size: clamp(1.3rem, 1.8vw, 1.75rem);
+    margin: 0 0 4px
+}
+
+.job .org {
+    margin: 0;
+    color: var(--muted)
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px
+}
+
+.chip {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .08);
+    font-weight: 500;
+    font-size: .98rem
+}
+
+.chip.hl {
+    background: rgba(0, 150, 219, .2);
+    color: var(--blue-soft)
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    color: var(--muted)
+}
+
+.meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px
+}
+
+.meta svg {
+    width: 20px;
+    height: 20px;
+    color: var(--blue-soft)
+}
+
+.career-cta {
+    background: linear-gradient(135deg, rgba(0, 150, 219, .22), rgba(33, 51, 99, .35)), rgba(3, 13, 24, .55)
+}
+
+.career-cta h2 span {
+    color: var(--blue-soft)
+}
+
+.career-cta p {
+    max-width: 60ch
+}
+
+.career-cta strong {
+    color: var(--blue-soft);
+    font-weight: 600
+}
+
+.career-cta .closing-line {
+    color: #fff;
+    font-weight: 600;
+    margin-top: 10px
+}
+
+@media (max-width:900px) {
+    .jobs {
+        grid-template-columns: 1fr
+    }
+}
+
+@media (max-width:560px) {
+    .job-top {
+        align-items: flex-start
+    }
+
+    .job .btn {
+        width: 100%;
+        justify-content: center
     }
 }
