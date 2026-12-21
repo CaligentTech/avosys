@@ -75,7 +75,7 @@
                                     <rect x="3" y="4" width="18" height="18" rx="2" />
                                     <path d="M16 2v4M8 2v4M3 10h18" />
                                 </svg>Experienced Candidates</span></div>
-                        <a href="contact.html#get-in-touch" class="btn btn-primary">Apply Now</a>
+                        <button type="button" class="btn btn-primary" data-open="job-experienced">Apply Now</button>
                     </article>
                     <article class="card job">
                         <div class="job-top">
@@ -103,7 +103,7 @@
                                     <rect x="3" y="4" width="18" height="18" rx="2" />
                                     <path d="M16 2v4M8 2v4M3 10h18" />
                                 </svg>Freshers Welcome</span></div>
-                        <a href="contact.html#get-in-touch" class="btn btn-primary">Apply Now</a>
+                        <button type="button" class="btn btn-primary" data-open="job-fresher">Apply Now</button>
                     </article>
                 </div>
             </div>
@@ -124,6 +124,109 @@
                 </div>
             </div>
         </section>
+
+        <!-- JOB POP-UPS -->
+        <dialog class="job-modal" id="job-experienced" aria-labelledby="job-experienced-title">
+            <div class="jm-head">
+                <span class="job-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg></span>
+                <div>
+                    <p class="jm-eyebrow">CURRENT JOB OPENING</p>
+                    <h2 id="job-experienced-title">Experienced Lady Telecaller</h2>
+                    <p class="jm-sub">Ernakulam, Kerala &middot; Full-Time &middot; 10 Vacancies</p>
+                </div>
+                <button type="button" class="jm-close" aria-label="Close" data-close><svg viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18" />
+                    </svg></button>
+            </div>
+            <div class="jm-body">
+                <div class="jm-stats">
+                    <div><strong>10 Vacancies</strong><span>Open Positions</span></div>
+                    <div><strong>Full-Time</strong><span>Job Type</span></div>
+                    <div><strong>10%&ndash;20% Hike</strong><span>For Experienced</span></div>
+                    <div><strong>Ernakulam</strong><span>Kerala</span></div>
+                </div>
+                <section>
+                    <h3 class="jm-h">Your Experience Deserves Better Rewards!</h3>
+                    <p>Are you an experienced telecaller looking for better career opportunities, professional growth
+                        and a higher salary?</p>
+                    <p>Avosys is expanding its team, and we&rsquo;re looking for talented, confident and result-oriented
+                        female telecallers to join us.</p>
+                    <h3 class="jm-h">Why Join Avosys?</h3>
+                    <!-- TODO: add the remaining bullets and the "Who Can Apply?" section for this role -->
+                    <ul class="jm-list">
+                        <li>Attractive salary packages</li>
+                    </ul>
+                    <h3 class="jm-h">Apply Now!</h3>
+                    <p>10 Openings Available &ndash; Apply Today! Submit your application and take the first step
+                        towards a rewarding career. For career enquiries, please call <strong>[Recruitment Desk
+                            Number]</strong>.</p>
+                    <a href="contact.html#get-in-touch" class="btn btn-primary">Apply Now</a>
+                </section>
+            </div>
+        </dialog>
+
+        <dialog class="job-modal" id="job-fresher" aria-labelledby="job-fresher-title">
+            <div class="jm-head">
+                <span class="job-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg></span>
+                <div>
+                    <p class="jm-eyebrow">CURRENT JOB OPENING</p>
+                    <h2 id="job-fresher-title">Lady Telecaller &ndash; Fresher</h2>
+                    <p class="jm-sub">Ernakulam, Kerala &middot; Full-Time &middot; 20 Vacancies</p>
+                </div>
+                <button type="button" class="jm-close" aria-label="Close" data-close><svg viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18" />
+                    </svg></button>
+            </div>
+            <div class="jm-body">
+                <div class="jm-stats">
+                    <div><strong>20 Vacancies</strong><span>Open Positions</span></div>
+                    <div><strong>Full-Time</strong><span>Job Type</span></div>
+                    <div><strong>Attractive</strong><span>Salary Package</span></div>
+                    <div><strong>Ernakulam</strong><span>Kerala</span></div>
+                </div>
+                <section>
+                    <h3 class="jm-h">Your First Job. Your Future. Your Growth.</h3>
+                    <p>At Avosys, we believe every fresher deserves the right opportunity to learn, grow and build a
+                        successful career.</p>
+                    <p>No prior telecalling experience is required. We welcome enthusiastic candidates who are ready to
+                        learn and grow with us.</p>
+                    <h3 class="jm-h">Why Join Avosys?</h3>
+                    <ul class="jm-list">
+                        <li>Attractive salary packages for freshers.</li>
+                        <li>Salary increments and career growth opportunities based on performance.</li>
+                        <li>Professional and friendly work environment.</li>
+                        <li>Opportunity to grow with an expanding business solutions company.</li>
+                        <li>Supportive team and career development opportunities.</li>
+                        <li>Training and guidance provided for freshers.</li>
+                    </ul>
+                    <h3 class="jm-h">Who Can Apply?</h3>
+                    <p>We are looking for enthusiastic female candidates who:</p>
+                    <ul class="jm-list">
+                        <li>Are interested in starting a career in telecalling.</li>
+                        <li>Have good communication and interpersonal skills.</li>
+                        <li>Are confident in interacting with customers.</li>
+                        <li>Have a positive attitude and willingness to learn.</li>
+                        <li>Are comfortable handling customer enquiries and follow-ups.</li>
+                        <li>Have a target-oriented mindset and a passion for achieving goals.</li>
+                    </ul>
+                    <h3 class="jm-h">Apply Now!</h3>
+                    <p>20 Openings Available &ndash; Apply Today! Submit your application and take the first step
+                        towards a rewarding career. For career enquiries, please call <strong>[Recruitment Desk
+                            Number]</strong>.</p>
+                    <a href="contact.html#get-in-touch" class="btn btn-primary">Apply Now</a>
+                </section>
+            </div>
+        </dialog>
     </main>
 
     <footer class="site-footer">

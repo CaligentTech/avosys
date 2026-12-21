@@ -14,19 +14,6 @@
     }
 
 
-    // Header: visible while scrolling, hides once scrolling stops (stays at page top)
-    const header = document.querySelector('.site-header');
-    if (header) {
-        let t, hovering = false;
-        const keep = () => hovering || window.scrollY < 10 ||
-            (nav && nav.classList.contains('open')) || header.contains(document.activeElement);
-        const hideLater = () => { clearTimeout(t); t = setTimeout(() => { if (!keep()) header.classList.add('hide'); }, 1200); };
-        window.addEventListener('scroll', () => { header.classList.remove('hide'); hideLater(); }, { passive: true });
-        header.addEventListener('mouseenter', () => { hovering = true; header.classList.remove('hide'); });
-        header.addEventListener('mouseleave', () => { hovering = false; hideLater(); });
-        header.addEventListener('focusin', () => header.classList.remove('hide'));
-    }
-
     // Footer year
     const year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();
@@ -266,6 +253,25 @@
                 }, { passive: true });
             });
         }
+    }
+
+    // Careers page: job detail pop-ups
+    const jobBtns = document.querySelectorAll('[data-open]');
+    if (jobBtns.length) {
+        const lock = on => document.documentElement.classList.toggle('modal-open', on);
+        jobBtns.forEach(b => b.addEventListener('click', () => {
+            const d = document.getElementById(b.dataset.open);
+            if (d && typeof d.showModal === 'function') {
+                d.showModal();
+                lock(true);
+                const body = d.querySelector('.jm-body');
+                if (body) body.scrollTop = 0;
+            }
+        }));
+        document.querySelectorAll('.job-modal').forEach(d => {
+            d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+            d.addEventListener('close', () => lock(false));
+        });
     }
 
     // Hero carousel (crossfade, autoplay, dots, pauses on hover)
