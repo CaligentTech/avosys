@@ -113,8 +113,7 @@ a {
 
 .logo img {
     height: 76px;
-    width: auto;
-    filter: drop-shadow(0 0 12px rgba(255, 255, 255, .45))
+    width: auto
 }
 
 .nav-pill {
@@ -674,14 +673,13 @@ h3 {
 .page-hero {
     position: relative;
     overflow: hidden;
-    height: 100vh;
-    height: 100svh;
-    min-height: 620px;
+    height: auto;
+    min-height: clamp(500px, 76vh, 640px);
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
     gap: clamp(24px, 5vw, 80px);
-    padding: 96px var(--pad) 40px
+    padding: 112px var(--pad) 32px
 }
 
 .rings {
@@ -748,16 +746,26 @@ h3 {
     display: grid;
     grid-template-columns: 1fr 1.15fr;
     gap: clamp(32px, 5vw, 72px);
-    align-items: start
+    align-items: stretch
+}
+
+.contact-grid > div {
+    display: flex;
+    flex-direction: column
 }
 
 .details {
-    display: grid;
-    gap: 14px
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px
 }
 
 .details .card {
-    padding: 20px 24px
+    padding: 20px 24px;
+    border: 1.5px solid #00d4ff;
+    box-shadow: 0 0 12px rgba(0, 212, 255, .26), inset 0 0 10px rgba(0, 212, 255, .05)
 }
 
 .details span {
@@ -780,16 +788,20 @@ h3 {
 }
 
 .sub {
-    margin-top: -8px
+    margin: -8px 0 14px
 }
 
 .form-panel {
     display: grid;
     gap: 16px;
-    background: #f3f6ff;
+    background: linear-gradient(160deg, rgba(10, 42, 74, .78) 0%, rgba(5, 22, 42, .88) 55%, rgba(3, 14, 28, .94) 100%);
+    border: 1.5px solid #00d4ff;
     border-radius: 28px;
     padding: clamp(22px, 3vw, 40px);
-    color: #111c2e
+    color: #fff;
+    box-shadow: 0 0 18px rgba(0, 212, 255, .38), 0 0 42px rgba(0, 150, 255, .2), 0 24px 48px -12px rgba(0, 0, 0, .7), inset 0 0 18px rgba(0, 212, 255, .08);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px)
 }
 
 .row2 {
@@ -804,15 +816,16 @@ h3 {
     width: 100%;
     font: inherit;
     font-size: 1.02rem;
-    color: #111c2e;
-    background: #fff;
-    border: 1.5px solid transparent;
+    color: #fff;
+    background: rgba(255, 255, 255, .05);
+    border: 1.5px solid rgba(255, 255, 255, .14);
     border-radius: 14px;
-    padding: 18px 20px
+    padding: 18px 20px;
+    transition: border-color .2s, background .2s, box-shadow .2s
 }
 
 .form-panel ::placeholder {
-    color: #6b7280;
+    color: rgba(255, 255, 255, .56);
     opacity: 1
 }
 
@@ -820,13 +833,18 @@ h3 {
     appearance: none;
     -webkit-appearance: none;
     cursor: pointer;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%23111c2e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%234fb6ea' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 20px center
 }
 
+.form-panel select option {
+    background: #0a1929;
+    color: #fff
+}
+
 .form-panel select:invalid {
-    color: #6b7280
+    color: rgba(255, 255, 255, .56)
 }
 
 .form-panel textarea {
@@ -838,7 +856,9 @@ h3 {
 .form-panel select:focus,
 .form-panel textarea:focus {
     outline: none;
-    border-color: var(--blue)
+    background: rgba(0, 212, 255, .07);
+    border-color: #00d4ff;
+    box-shadow: 0 0 12px rgba(0, 212, 255, .35)
 }
 
 .form-panel .btn {
@@ -846,10 +866,13 @@ h3 {
 }
 
 .form-status {
-    min-height: 1.4em;
     margin: 0;
     font-size: .98rem;
-    color: #111c2e
+    color: var(--muted)
+}
+
+.form-status:empty {
+    display: none
 }
 
 .offices {
@@ -859,7 +882,7 @@ h3 {
 }
 
 .offices .card {
-    padding: 34px
+    padding: clamp(24px, 3vw, 30px)
 }
 
 .offices address {
@@ -885,7 +908,7 @@ h3 {
     grid-template-columns: 1.1fr 1fr;
     gap: clamp(24px, 5vw, 80px);
     align-items: end;
-    margin-bottom: 56px
+    margin-bottom: clamp(28px, 3.5vw, 38px)
 }
 
 .session-head h2,
@@ -899,10 +922,15 @@ h3 {
     gap: clamp(24px, 4vw, 56px)
 }
 
+.steps h3,
+.steps p {
+    padding-inline: 8%
+}
+
 .viz {
     position: relative;
     height: 290px;
-    margin-bottom: 26px
+    margin-bottom: 18px
 }
 
 .viz .ui {
@@ -1119,7 +1147,7 @@ h3 {
 .hero-bg {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, #4da3d4 0%, #0d385a 55%, #02060c 100%);
+    background: linear-gradient(180deg, #8fd0f2 0px, #4da3d4 75px, #12456b 180px, #051626 380px, #01050a 700px, #000 100%);
     -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
     mask-image: linear-gradient(180deg, #000 62%, transparent 100%)
 }
@@ -1128,13 +1156,14 @@ h3 {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, .5), transparent 28%, transparent 55%, rgba(0, 0, 0, .45))
+    background: linear-gradient(180deg, transparent 0%, transparent 55%, rgba(0, 0, 0, .45))
 }
 
 .hero-img {
     position: absolute;
     inset: 0;
-    background: url(../images/about-hero.jpg) 70% 50%/cover no-repeat
+    background: url(../images/about-hero.jpg) 70% 50%/cover no-repeat;
+    mix-blend-mode: screen
 }
 
 .about-head {
@@ -1334,8 +1363,10 @@ h3 {
 
 .value-card {
     position: relative;
-    flex: 0 0 84%;
-    scroll-snap-align: center;
+    flex: 0 0 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
