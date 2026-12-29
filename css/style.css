@@ -30,7 +30,7 @@ body {
     line-height: 1.65;
     font-size: 1.05rem;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden
+    overflow-x: clip
 }
 
 img {
@@ -98,9 +98,9 @@ a {
     padding: 12px 24px
 }
 
-/* Header: non-sticky transparent, logo left, oval menu centre */
+/* Header: sticky separate white bar across all pages */
 .site-header {
-    position: absolute;
+    position: sticky;
     top: 0;
     left: 0;
     right: 0;
@@ -108,11 +108,14 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 18px var(--pad)
+    padding: 12px var(--pad);
+    background: #fff;
+    border-bottom: 1px solid rgba(17, 28, 46, .08);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, .06)
 }
 
 .logo img {
-    height: 76px;
+    height: 62px;
     width: auto
 }
 
@@ -121,25 +124,28 @@ a {
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: 2px;
-    padding: 6px;
-    border-radius: 999px;
-    background: rgba(40, 46, 56, .6);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px)
+    gap: 4px;
+    padding: 0;
+    background: transparent
 }
 
 .nav-pill a {
-    padding: 11px 22px;
+    padding: 10px 18px;
     border-radius: 999px;
+    color: #111c2e;
     text-decoration: none;
     font-weight: 500;
     white-space: nowrap;
-    transition: background .25s
+    transition: color .2s, background .2s
 }
 
 .nav-pill a:hover {
-    background: rgba(255, 255, 255, .09)
+    color: var(--blue);
+    background: rgba(0, 150, 219, .08)
+}
+
+.nav-pill a.active {
+    color: var(--blue)
 }
 
 .nav-pill a.active::before {
@@ -147,39 +153,38 @@ a {
     display: inline-block;
     width: 8px;
     height: 8px;
-    margin-right: 10px;
+    margin-right: 9px;
     border-radius: 50%;
     background: var(--blue);
-    box-shadow: 0 0 10px var(--blue);
     vertical-align: middle
 }
 
 .menu-toggle {
     display: none;
-    width: 48px;
-    height: 48px;
-    border: 0;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(17, 28, 46, .14);
     border-radius: 50%;
-    background: rgba(40, 46, 56, .7);
+    background: rgba(17, 28, 46, .05);
     cursor: pointer;
     position: relative
 }
 
 .menu-toggle span {
     position: absolute;
-    left: 15px;
-    right: 15px;
+    left: 14px;
+    right: 14px;
     height: 2px;
-    background: #fff;
+    background: #111c2e;
     transition: transform .25s
 }
 
 .menu-toggle span:first-child {
-    top: 20px
+    top: 19px
 }
 
 .menu-toggle span:last-child {
-    top: 27px
+    top: 26px
 }
 
 .menu-toggle[aria-expanded="true"] span:first-child {
@@ -192,9 +197,8 @@ a {
 
 /* Hero: slanted carousel on the left, content on the right */
 .hero {
-    height: 100vh;
-    height: 100svh;
-    min-height: 600px;
+    height: calc(100svh - 86px);
+    min-height: 560px;
     display: grid;
     grid-template-columns: 46% 54%;
     align-items: stretch;
@@ -301,7 +305,7 @@ a {
     flex-direction: column;
     justify-content: center;
     gap: 14px;
-    padding: 96px clamp(8px, 1.5vw, 28px) 32px var(--pad)
+    padding: 40px clamp(8px, 1.5vw, 28px) 32px var(--pad)
 }
 
 .eyebrow {
@@ -588,14 +592,17 @@ h3 {
     .nav-pill {
         display: none;
         position: absolute;
-        top: 96px;
-        left: var(--pad);
-        right: var(--pad);
+        top: 100%;
+        left: 0;
+        right: 0;
         transform: none;
         flex-direction: column;
-        border-radius: 28px;
-        padding: 10px;
-        background: rgba(14, 22, 34, .92)
+        gap: 2px;
+        border-radius: 0;
+        padding: 12px var(--pad) 18px;
+        background: #fff;
+        border-top: 1px solid rgba(17, 28, 46, .08);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, .16)
     }
 
     .nav-pill.open {
@@ -648,7 +655,7 @@ h3 {
     }
 
     .logo img {
-        height: 62px
+        height: 54px
     }
 
     .btn {
@@ -679,7 +686,7 @@ h3 {
     grid-template-columns: 1fr 1fr;
     align-items: center;
     gap: clamp(24px, 5vw, 80px);
-    padding: 112px var(--pad) 32px
+    padding: 48px var(--pad) 32px
 }
 
 .rings {
@@ -1136,12 +1143,11 @@ h3 {
 .about-hero {
     position: relative;
     overflow: hidden;
-    height: 100vh;
-    height: 100svh;
-    min-height: 560px;
+    height: calc(100svh - 86px);
+    min-height: 520px;
     display: flex;
     align-items: flex-end;
-    padding: 120px var(--pad) clamp(32px, 5vh, 56px)
+    padding: 48px var(--pad) clamp(32px, 5vh, 56px)
 }
 
 .hero-bg {
@@ -1568,10 +1574,10 @@ h3 {
 
 .svc-hero {
     position: relative;
-    min-height: clamp(560px, 78vh, 720px);
+    min-height: clamp(540px, 76vh, 700px);
     display: flex;
     align-items: center;
-    padding: clamp(175px, 21vh, 220px) var(--pad) clamp(64px, 8vh, 96px);
+    padding: clamp(92px, 12vh, 130px) var(--pad) clamp(64px, 8vh, 96px);
     overflow: hidden
 }
 
@@ -1774,7 +1780,7 @@ h3 {
 @media (max-width:760px) {
     .svc-hero {
         min-height: auto;
-        padding: 132px var(--pad) 52px
+        padding: 48px var(--pad) 52px
     }
 
     .svc-hero__inner {
