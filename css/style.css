@@ -235,31 +235,31 @@ a {
 }
 
 .slide:nth-child(1) {
-    --img: url(../images/hero-1.jpeg);
+    --img: url(../images/hero-1.webp);
     --g1: #06243d;
     --g2: #0a6aa3
 }
 
 .slide:nth-child(2) {
-    --img: url(../images/hero-2.jpeg);
+    --img: url(../images/hero-2.webp);
     --g1: #0a1630;
     --g2: #213363
 }
 
 .slide:nth-child(3) {
-    --img: url(../images/hero-3.jpeg);
+    --img: url(../images/hero-3.webp);
     --g1: #062a45;
     --g2: #0096db
 }
 
 .slide:nth-child(4) {
-    --img: url(../images/hero-4.jpeg);
+    --img: url(../images/hero-4.webp);
     --g1: #101a35;
     --g2: #1c5f94
 }
 
 .slide:nth-child(5) {
-    --img: url(../images/hero-5.jpeg);
+    --img: url(../images/hero-5.webp);
     --g1: #041423;
     --g2: #2a4a86
 }
@@ -1168,7 +1168,7 @@ h3 {
 .hero-img {
     position: absolute;
     inset: 0;
-    background: url(../images/about-hero.jpg) 70% 50%/cover no-repeat;
+    background: url(../images/about-hero.webp) 70% 50%/cover no-repeat;
     mix-blend-mode: screen
 }
 
